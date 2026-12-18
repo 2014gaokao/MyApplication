@@ -12,8 +12,6 @@
 
 #include <android/bitmap.h>
 
-#include "include/turbojpeg.h"
-
 //https://blog.csdn.net/cfc1243570631/article/details/135139836
 //https://blog.csdn.net/qq_32708325/article/details/139812520
 extern "C" JNIEXPORT jstring JNICALL
@@ -142,54 +140,6 @@ Java_com_example_myapplication_JNILoader_stringFromJNI(JNIEnv* env, jclass clazz
     eglHelper.breakCurrent();
 
     return env->NewStringUTF(hello.c_str());
-}
-
-int tyuv2jpeg(unsigned char* yuv_buffer, int yuv_size, int width, int height, int subsample, unsigned char** jpeg_buffer, unsigned long* jpeg_size, int quality) {
-    tjhandle handle = NULL;
-    int flags = 0;
-    int padding = 1; // 1或4均可，但不能是0
-    int need_size = 0;
-    int ret = 0;
-
-    handle = tjInitCompress();
-
-    flags |= 0;
-
-    need_size = tjBufSizeYUV2(width, padding, height, subsample);
-    ALOGD("tyuv2jpeg: need_size = %d, yuv_size = %d", need_size, yuv_size);
-    if (need_size != yuv_size) {
-        printf("we detect yuv size: %d, but you give: %d, check again.\n", need_size, yuv_size);
-        return 0;
-    }
-
-    ret = tjCompressFromYUV(handle, yuv_buffer, width, padding, height, subsample, jpeg_buffer, jpeg_size, quality, flags);
-    if (ret < 0) {
-        printf("compress to jpeg failed: %s\n", tjGetErrorStr());
-    }
-
-    tjDestroy(handle);
-
-    return ret;
-}
-
-extern "C"
-JNIEXPORT jbyteArray JNICALL
-Java_com_example_myapplication_JNILoader_yuv2jpeg(JNIEnv *env, jobject thiz, jbyteArray buffer, jint h, jint w, jint yuv_size, jint quality) {
-    ALOGD("yuv2jpeg: size = %d x %d, quality = %d", w, h, quality);
-
-    jbyte *yuv_buffer = env->GetByteArrayElements(buffer, JNI_FALSE);
-    unsigned char *jpegBuf;
-    unsigned long jpegSize = 0;
-    tyuv2jpeg((unsigned char *) yuv_buffer, yuv_size, w, h, TJSAMP_420, &jpegBuf, &jpegSize, quality);
-
-    ALOGD("yuv2jpeg: jpegSize = %ld, jpegBuf = %u", jpegSize, sizeof(jpegBuf));
-
-    jbyteArray array = env->NewByteArray(jpegSize);
-    env->SetByteArrayRegion(array, 0, jpegSize, (jbyte *) jpegBuf);
-
-    free(jpegBuf);
-    env->ReleaseByteArrayElements(buffer, yuv_buffer, JNI_OK);
-    return array;
 }
 
 #include <android/hardware_buffer_jni.h>

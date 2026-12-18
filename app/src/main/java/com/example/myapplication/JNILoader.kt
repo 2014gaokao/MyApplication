@@ -6,6 +6,7 @@ import android.hardware.HardwareBuffer
 class JNILoader {
     companion object {
         init {
+            System.loadLibrary("native-jpeg")
             System.loadLibrary("native-lib")
         }
     }
