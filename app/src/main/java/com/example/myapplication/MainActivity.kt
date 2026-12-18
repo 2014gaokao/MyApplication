@@ -158,7 +158,7 @@ class MainActivity : AppCompatActivity() {
     private suspend fun getData() = withContext(Dispatchers.IO) {
         Thread.sleep(2000)
         println("withContext Coroutine thread: ${Thread.currentThread().name}")
-        "network"
+        "networks"
     }
 
     private suspend fun processData(network: String) = withContext(Dispatchers.Default) {
