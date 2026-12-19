@@ -11,7 +11,7 @@ set_target_properties(turbojpeg PROPERTIES IMPORTED_LOCATION "${TURBOJPEG_ROOT}/
 
 add_library(native-jpeg SHARED jpeg_jni.cpp)
 
-#target_link_options(nativejpeg PRIVATE "-Wl, -z, max-page-sze=16384")
+target_link_options(native-jpeg PRIVATE "-Wl,-z,max-page-size=16384")
 
 find_library(lib_log log)
 

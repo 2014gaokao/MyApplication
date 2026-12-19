@@ -19,15 +19,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-//        externalNativeBuild {
-//            cmake {
-//                cppFlags("")
-//            }
-//        }
-//        ndk {
-//            abiFilters.add("armeabi-v7a")
-//            abiFilters.add("arm64-v8a")
-//        }
+        externalNativeBuild {
+            cmake {
+                cppFlags("")
+            }
+        }
+        ndk {
+            abiFilters.add("armeabi-v7a")
+            abiFilters.add("arm64-v8a")
+        }
         vectorDrawables {
             useSupportLibrary = true
         }

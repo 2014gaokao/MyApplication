@@ -11,6 +11,8 @@ include_directories(${CMAKE_SOURCE_DIR}/src/main/cpp/include)
 
 add_library(native-lib SHARED native-lib.cpp EglHelper.cpp GrayRender.cpp SplitRender.cpp YUVRender.cpp YUVPasteRender.cpp)
 
+target_link_options(native-lib PRIVATE "-Wl,-z,max-page-size=16384")
+
 find_library(lib_log log)
 
 target_link_libraries(native-lib
